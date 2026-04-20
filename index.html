@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        text-align: center;
+        background-color: lavenderblush;
+        transition: 0.3s;
+      }
+
+      .container {
+        margin-top: 200px;
+      }
+
+      input {
+        width: 200px;
+        padding: 10px;
+        margin: 10px;
+        border-radius: 5px;
+      }
+
+      button {
+        border: none;
+        color: white;
+        border-radius: 5px;
+        background-color: lightseagreen;
+        cursor: pointer;
+        padding: 10px 20px;
+        margin: 10px;
+      }
+
+      button:hover {
+        background-color: lightskyblue;
+        color: black;
+      }
+
+      /* 🌙 Dark Mode (only background changes) */
+      .dark-mode {
+        background-color: #121212;
+        color: white;
+      }
+
+      .dark-mode .container {
+        color: white;
+      }
+
+      .dark-mode input {
+        background: #2c2c2c;
+        color: white;
+        border: 1px solid #555;
+      }
+
+      .dark-mode #output {
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>🏡😎 Bank Account simulator</h2>
+
+      <!-- 🌙 Mode Button -->
+      <button onclick="toggleMode()" id="modeBtn">🌙 Dark Mode</button>
+
+      <br />
+
+      <input type="number" id="amount" placeholder="Enter the Amount" />
+      <br />
+
+      <button onclick="deposite()">Deposit</button>
+      <button onclick="withdraw()">Withdraw</button>
+      <button onclick="checkBal()">Check Balance</button>
+
+      <div id="output"></div>
+    </div>
+
+    <script>
+      class BankAccount {
+        balance = 0
+
+        deposite(amount) {
+          if (amount > 0) {
+            this.balance += amount
+            return 'Deposited: ' + amount
+          }
+          return 'Invalid amount'
+        }
+
+        withdraw(amount) {
+          if (amount > this.balance) {
+            return 'Insufficient balance'
+          }
+          if (amount <= 0) {
+            return 'Invalid amount'
+          }
+          this.balance -= amount
+          return 'Withdrawn: ' + amount
+        }
+
+        checkBalance() {
+          return 'Current Balance: ' + this.balance
+        }
+      }
+
+      const acc = new BankAccount()
+
+      function deposite() {
+        let amt = document.getElementById('amount').value
+        display(acc.deposite(Number(amt)))
+      }
+
+      function withdraw() {
+        let amt = document.getElementById('amount').value
+        display(acc.withdraw(Number(amt)))
+      }
+
+      function checkBal() {
+        display(acc.checkBalance())
+      }
+
+      function display(msg) {
+        document.getElementById('output').innerText = msg
+      }
+
+      // 🌙 Toggle Mode
+      function toggleMode() {
+        document.body.classList.toggle("dark-mode")
+
+        let btn = document.getElementById("modeBtn")
+
+        if (document.body.classList.contains("dark-mode")) {
+          btn.innerText = "☀️ Light Mode"
+        } else {
+          btn.innerText = "🌙 Dark Mode"
+        }
+      }
+    </script>
+  </body>
+</html>
